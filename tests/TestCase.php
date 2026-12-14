@@ -21,7 +21,6 @@ use JeffersonGoncalves\Filament\CookieConsent\Tests\Fixtures\TestPanelProvider;
 use Livewire\LivewireServiceProvider;
 use Orchestra\Testbench\TestCase as Orchestra;
 use ReflectionClass;
-use RyanChandler\BladeCaptureDirective\BladeCaptureDirectiveServiceProvider;
 use Spatie\LaravelSettings\LaravelSettingsServiceProvider;
 
 class TestCase extends Orchestra
@@ -50,10 +49,9 @@ class TestCase extends Orchestra
     protected function getPackageProviders($app): array
     {
         // Version-specific providers: Filament 4+ ships the form/schema test helpers (fillForm...) in the Schemas
-        // provider; Filament 3 views need the @capture directive provider.
+        // provider.
         $versionSpecific = array_values(array_filter([
             SchemasServiceProvider::class,
-            BladeCaptureDirectiveServiceProvider::class,
         ], 'class_exists'));
 
         return [
